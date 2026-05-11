@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primaria: #2BA7C6;
+  --secundaria: #1B6F8A;
+  --branco: #FFFFFF;
+  --acento: #F4B400;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--secundaria);
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── Fundo ── */
+.bio-bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255,255,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 80% at 80% 100%, rgba(0,0,0,0.2) 0%, transparent 50%),
+    linear-gradient(160deg, var(--primaria) 0%, var(--secundaria) 55%, color-mix(in srgb, var(--secundaria) 70%, #000) 100%);
+}
+
+.bio-bg-pattern {
+  position: fixed; inset: 0; z-index: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 0%, transparent 100%);
+}
+
+/* ── Wrapper ── */
+.bio-wrapper {
+  width: 100%; max-width: 420px;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0;
+}
+
+/* ── Topo ── */
+.bio-topo {
+  text-align: center;
+  padding-top: 2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.bio-logo-wrap {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--branco);
+  margin: 0 auto 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid rgba(255,255,255,0.5);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25), 0 0 0 6px rgba(255,255,255,0.1);
+  overflow: hidden; padding: 6px;
+}
+.bio-logo {
+  width: 100%; height: 100%;
+  object-fit: contain; display: block;
+}
+
+.bio-nome {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem; font-weight: 900;
+  color: var(--branco); line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+.bio-cargo {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.6rem;
+}
+.bio-tagline {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 300;
+  max-width: 280px; margin: 0 auto 1.25rem;
+  line-height: 1.5;
+}
+
+.bio-rating {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 100px; padding: 6px 14px;
+}
+.bio-rating-estrelas {
+  color: var(--acento); font-size: 0.8rem; letter-spacing: 1px;
+}
+.bio-rating-nota {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700; color: var(--branco);
+}
+.bio-rating-total {
+  font-size: 0.72rem; color: rgba(255,255,255,0.5); font-weight: 400;
+}
+
+/* ── Botões ── */
+.bio-botoes {
+  width: 100%;
+  display: flex; flex-direction: column;
+  gap: 0.75rem; margin-bottom: 1.5rem;
+}
+.bio-btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 1rem 1.5rem; border-radius: 12px;
+  font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.97rem;
+  min-height: 58px; transition: all 0.2s; letter-spacing: 0.01em;
+}
+
+.bio-btn-whatsapp {
+  background: #25D366; color: var(--branco);
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+}
+.bio-btn-whatsapp:hover {
+  background: #1ebe5d; transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+}
+
+.bio-btn-primario {
+  background: rgba(255,255,255,0.15); color: var(--branco);
+  border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+}
+.bio-btn-primario:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+
+.bio-btn-outline {
+  background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+}
+.bio-btn-outline:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.35);
+  transform: translateY(-2px);
+}
+
+/* ── Cards de info ── */
+.bio-info-card {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 14px; padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+.bio-info-titulo {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--acento); margin-bottom: 1rem;
+}
+
+/* ── Horários ── */
+.bio-horarios { display: flex; flex-direction: column; gap: 0.5rem; }
+.bio-horario-linha {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.88rem;
+}
+.bio-horario-dia { color: rgba(255,255,255,0.7); font-weight: 400; }
+.bio-horario-hora { color: var(--branco); font-weight: 600; }
+.bio-horario-fechado .bio-horario-dia,
+.bio-horario-fechado .bio-horario-hora { color: rgba(255,255,255,0.3); }
+
+/* ── Endereço ── */
+.bio-endereco {
+  font-size: 0.9rem; color: rgba(255,255,255,0.8);
+  line-height: 1.6; font-weight: 400;
+}
+
+/* ── Mapa ── */
+.bio-mapa {
+  border-radius: 10px; overflow: hidden;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.bio-mapa iframe { display: block; width: 100%; height: 200px; border: 0; }
+
+.bio-btn-maps {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; width: 100%; padding: 0.75rem;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px; color: var(--branco);
+  font-size: 0.85rem; font-weight: 700;
+  transition: all 0.2s;
+}
+.bio-btn-maps:hover {
+  background: rgba(255,255,255,0.22);
+  transform: translateY(-1px);
+}
+
+/* ── Rodapé ── */
+.bio-rodape {
+  margin-top: 1.25rem;
+  font-size: 0.75rem; color: rgba(255,255,255,0.3);
+  text-align: center; font-weight: 400;
+}
